@@ -56,7 +56,7 @@ function productCard(p) {
     <div class="card-info">
       <div>
         <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
-        <p class="card-cat">${CATEGORY_LABELS[p.category]} · ${p.fabric}</p>
+        <p class="card-cat">${CATEGORY_LABELS[p.category]}, ${p.fabric}</p>
       </div>
       <p class="card-price">${money(p.price)}</p>
     </div>
@@ -77,6 +77,15 @@ function addToCart(id, size, qty = 1) {
 function wireHeader() {
   const menuBtn = $("[data-menu-open]");
   const closeBtn = $("[data-menu-close]");
+
+  function closeMenu() {
+    document.body.classList.remove("nav-open");
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.focus();
+    }
+  }
+
   if (menuBtn) menuBtn.addEventListener("click", () => {
     document.body.classList.add("nav-open");
     menuBtn.setAttribute("aria-expanded", "true");
@@ -84,6 +93,13 @@ function wireHeader() {
   if (closeBtn) closeBtn.addEventListener("click", () => {
     document.body.classList.remove("nav-open");
     if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+  });
+
+  // Tap the darkened area beside the drawer to close it.
+  document.addEventListener("click", (e) => {
+    if (document.body.classList.contains("nav-open") && e.target.closest(".main-nav") === null && !e.target.closest("[data-menu-open]")) {
+      closeMenu();
+    }
   });
 
   const searchBtn = $("[data-search-toggle]");
@@ -96,6 +112,17 @@ function wireHeader() {
       if (open) $("input", panel).focus();
     });
   }
+
+  // Escape closes whichever overlay is open.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (document.body.classList.contains("nav-open")) closeMenu();
+    if (searchBtn && panel && !panel.hidden) {
+      panel.hidden = true;
+      searchBtn.setAttribute("aria-expanded", "false");
+      searchBtn.focus();
+    }
+  });
 
   // Highlight the current house in the nav based on the page query.
   const params = new URLSearchParams(location.search);
@@ -156,7 +183,7 @@ function pageShop() {
   if (params.get("cat")) catSel.value = params.get("cat");
   if (params.get("fabric")) fabricSel.value = params.get("fabric");
   if (params.get("season")) seasonSel.value = params.get("season");
-  if (params.get("tag") === "new") $("#f-sort").value = "featured";
+  if (params.get("tag") === "new") sortSel.value = "featured";
 
   const title = $("[data-shop-title]");
   const cat = catSel.value;
@@ -199,6 +226,7 @@ function pageProduct() {
   if (!p) { location.href = "shop.html"; return; }
 
   document.title = `${p.name} — MUSHQ`;
+  detail.hidden = false;
   $("[data-crumb-cat]").textContent = CATEGORY_LABELS[p.category];
   $("[data-crumb-cat]").href = `shop.html?cat=${p.category}`;
   $("[data-crumb-name]").textContent = p.name;
@@ -278,7 +306,7 @@ function pageCart() {
         </a>
         <div>
           <h3>${p.name}</h3>
-          <p class="row-meta">${CATEGORY_LABELS[p.category]} · Size ${item.size} · ${money(p.price)} each</p>
+          <p class="row-meta">${CATEGORY_LABELS[p.category]}, size ${item.size}, ${money(p.price)} each</p>
         </div>
         <div class="row-end">
           <div class="qty-stepper">
