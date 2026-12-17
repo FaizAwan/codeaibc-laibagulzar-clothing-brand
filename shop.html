@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — MUSHQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="announce">Unstitched ships express. Pret is ready to ship in 3 to 5 working days.</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-open>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <a class="brand" href="index.html">MUSHQ</a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <button class="icon-btn nav-close" aria-label="Close menu" data-menu-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <a href="shop.html?tag=new">New in</a>
+      <a href="shop.html?cat=unstitched">Unstitched</a>
+      <a href="shop.html?cat=pret">Pret</a>
+      <a href="shop.html?cat=bridal">Bridal</a>
+      <a href="shop.html?cat=hemline">Hemline</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Toggle search" aria-expanded="false" data-search-toggle>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <a class="cart-link" href="cart.html" aria-label="Cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        <span class="cart-badge" data-cart-badge>0</span>
+      </a>
+    </div>
+  </div>
+  <div class="search-panel" hidden data-search-panel>
+    <form class="container search-form" action="shop.html" method="get" role="search">
+      <label class="visually-hidden" for="site-search">Search products</label>
+      <input id="site-search" name="q" type="search" placeholder="Search fabrics, collections, names" autocomplete="off">
+      <button class="btn btn-ink" type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<main id="main" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h1 data-shop-title>Shop all</h1>
+      <p data-result-count aria-live="polite"></p>
+    </div>
+
+    <form class="filters" data-filters>
+      <div class="filter-field">
+        <label for="f-cat">Category</label>
+        <select id="f-cat" name="cat">
+          <option value="">All</option>
+          <option value="unstitched">Unstitched</option>
+          <option value="pret">Pret</option>
+          <option value="bridal">Bridal</option>
+          <option value="hemline">Hemline</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="f-fabric">Fabric</label>
+        <select id="f-fabric" name="fabric">
+          <option value="">All</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="f-season">Season</label>
+        <select id="f-season" name="season">
+          <option value="">All</option>
+          <option value="Festive">Festive</option>
+          <option value="Winter">Winter</option>
+          <option value="Summer">Summer</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="f-sort">Sort</label>
+        <select id="f-sort" name="sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price, low to high</option>
+          <option value="price-desc">Price, high to low</option>
+          <option value="name">Name, A to Z</option>
+        </select>
+      </div>
+      <button class="btn btn-ghost" type="reset" data-clear-filters>Clear filters</button>
+    </form>
+
+    <div class="product-grid" data-shop-grid></div>
+    <div class="empty-state" data-empty-state hidden>
+      <h2>Nothing matches those filters</h2>
+      <p>Try a wider fabric or season, or clear the filters to see everything.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="brand brand-footer">MUSHQ</p>
+      <p class="footer-note">A learning demo storefront inspired by mushq.com. Not affiliated with the brand; all products and prices are sample data.</p>
+    </div>
+    <nav aria-label="Shop">
+      <h3>Shop</h3>
+      <a href="shop.html?cat=unstitched">Unstitched</a>
+      <a href="shop.html?cat=pret">Pret</a>
+      <a href="shop.html?cat=bridal">Bridal</a>
+      <a href="shop.html?cat=hemline">Hemline</a>
+    </nav>
+    <nav aria-label="Help">
+      <h3>Help</h3>
+      <a href="cart.html">Your cart</a>
+      <a href="shop.html">All products</a>
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+  <div class="container footer-base">
+    <p>Copyrights © <span data-year>2026</span> Mushq demo. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
